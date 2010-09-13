@@ -1,21 +1,178 @@
+h2. Parsley JSON structure guide.
+
 The JSON structure of a Parsley script is mirrored in the output (except arrays may have more elements).  
 
-h2. Arrays:
+<code>{"foo":"some selector"}</code> will always produce output like <code>{"foo":"some extracted content"}</code>. The extracted content is the inner text of the first selector match.  
+
+<code>{"foo":["some selector"]}</code> will always produce output like <code>{"foo":["some extracted content", "some more content"]}</code>. The length of the extracted JSON array is equal to the number of selector matches on the target page.
+
+h2. Operators
+
+Keys can also contain operators, which are ignored in the output.  <code>?</code> is an operator that denotes optionality. <code>{"foo?":"some selector"}</code> will produce output like <code>{"foo":"some extracted content"}</code>. If the selector is not found in the target document, it will return <code>{}</code> rather than throwing an exception.  
+
+h2. "Broken" Parselets
+
+A non-optional key that doesn't match any content is considered broken.  An object that has broken keys or values, is also considered broken.
+
+<code>{"foo": {"bar": "selector that doesn't match anything"}}</code> will raise an exception: <code>Key not found: /foo/bar</code>.  
+
+<code>{"foo": {"bar?": "selector that doesn't match anything"}}</code> will return <code>{"foo": {}}</code>.  
+
+<code>{"foo?": {"bar": "selector that doesn't match anything"}}</code> will return <code>{}</code>.
+
+Broken parselets in Arrays will be addressed after we introduce arrays.
+
+h2. Restrictions on structure
+
+The naming (e.g. pre-operator) portion of keys are expected to be alphanumeric, plus spaces, underscores, and dashes.  The idiomatic separation character is the underscore.
+
+Keys and values should be Strings, Objects, or Arrays.  Integers, etc are not supported at this time.
+
+Arrays in the input should contain exactly one child, which should not itself be an Array.
+
+h2. Arrays of Objects
+
+Arrays of objects are structured in one of two ways, which express the major web idioms for recordsets in page structure.  "Scoped arrays" handle the idiom of encapsulation, where each record is contained in e.g. an &lt;li&gt; element.  "Bucketed arrays" handle the idiom where groups have similar structure, but no single encapsulating element per group.
 
 h3. Scoped arrays
 
-h3. Page-ordered arrays
+First, we need to introduce the scoping operator.
 
-h2. Key structure:
+h4. Parentheses - Scoping operator
 
-The keys of the JSON structure can take the following operators:
+The parentheses is a scoping operator that can be used in any key.  <code>{"foo(div)":"a"}</code> will return the same result as <code>{"foo": "div a"}</code>.  This is sometimes useful to prevent repetition (e.g. in <code>{"link(li div.foo a)": {"name": ".", "link": "@href"}</code>).  More often, it is used to express scoped arrays.
 
-h3. Parentheses - Scoping operator
+h4. A real-world example
 
-You can create keys like <code>paragraph(p)</code>.  This will restrict the selectors in the value section to operating within the scope of the selector "p".  That is, the parselet <code>{"para(p)": "a"}</code> is equivalent to <code>{"para": "p a"}</code>.  
+Yelp's business pages (e.g. http://www.yelp.com/biz/tourist-club-mill-valley ) have reviews that are each contained in their own &lt;li class="nonfavoriteReview"&gt;.  The following parselet gets the date, user_name, and comment body from each.
 
-This becomes handy when dealing with arrays.  The following code implements "Get the first link in each paragraph": <code>{"links(p)": ["a"]}</code>.
+<pre><code>{
+  "name": "h1",
+  "phone": "#bizPhone",
+  "address": "address",
+  "reviews(.nonfavoriteReview)": [
+    {
+      "date": ".ieSucks .smaller",
+      "user_name": ".reviewer_info a",
+      "comment": "with-newlines(.review_comment)"
+    }
+  ]
+}</code></pre>
 
-h3. Question mark - Optionality
+h3. Broken parselets in arrays.
 
-h3. Bang (!) - Required 
+When broken Objects are in an Array, then the default behavior is to simply drop each broken object from the Array, and declare the Array itself broken if and only if the Array is empty.
+
+In the previous Yelp example, if there were 3 reviews, but one of them had a missing date, then the returned reviews Array would only contain two elements. e.g.:
+
+<pre><code>{
+  "name": "Joe's",
+  "phone": "555-5555",
+  "address": "12345 Main St",
+  "reviews": [
+    {
+      "date": "December 19th",
+      "user_name": "jacko",
+      "comment": "Hi world."
+    },
+    {
+      "date": "December 21st",
+      "user_name": "billy",
+      "comment": "Yo, dawg."
+    }
+  ]
+}</code></pre>
+
+If, however, the date key was marked optional, then the result would be something like:
+
+<pre><code>{
+  "name": "Joe's",
+  "phone": "555-5555",
+  "address": "12345 Main St",
+  "reviews": [
+    {
+      "date": "December 19th",
+      "user_name": "jacko",
+      "comment": "Hi world."
+    },
+    {
+      "user_name": "suzy",
+      "comment": "I'm commenting without the date somehow."
+    },
+    {
+      "date": "December 21st",
+      "user_name": "billy",
+      "comment": "Yo, dawg."
+    }
+  ]
+}</code></pre>
+
+h3. Requiring complete Arrays with the <code>!</code> operator
+
+Extending the previous example, imagine that you want the parse to fail if any of the dates are missing.  You can add <code>!</code> to the reviews key, like so:
+
+<pre><code>{
+  "name": "h1",
+  "phone": "#bizPhone",
+  "address": "address",
+  "reviews!(.nonfavoriteReview)": [
+    {
+      "date": ".ieSucks .smaller",
+      "user_name": ".reviewer_info a",
+      "comment": "with-newlines(.review_comment)"
+    }
+  ]
+}</code></pre>
+
+This changes the behavior of the reviews array.  A broken object in the reviews array now causes the entire reviews array to be broken.  Suzy's comment will now cause this parselet to raise an exception: <code>Key not found: /reviews/date</code>.
+
+h3. Bucketed Arrays
+
+Bucketed arrays are used when there is no structure around a group.  Imagine trying to parse the following HTML to grab the list of invitees for each event:
+
+<pre><code><!-- ... -->
+<h2>My BBQ Invitees</h2>
+<p>Joe</p>
+<p>Jeff</p>
+<p>Suzy</p>
+<h2>My Dinner Invitees</h2>
+<p>Dylan</p>
+<p>Hobbes</p>
+<!-- ... -->
+</code></pre>
+
+It turns out that in Parsley, this is easy.  First the code, then the explanation!
+
+<pre><code>{
+  "events": [{
+    "name": "h2",
+    "attendees": ["p"]
+  }]
+}
+</code></pre>
+
+It, of course returns:
+
+<pre><code>{
+  "events": [{
+    "name": "My BBQ Invitees",
+    "attendees": ["Joe", "Jeff", "Suzy"]
+  },
+  {
+    "name": "My Dinner Invitees",
+    "attendees": ["Dylan", "Hobbes"]
+  }]
+}
+</code></pre>
+
+But why does this work?  
+
+First, the events key realizes that it's value is an array, and that it has no scope, and therefore goes into bucketed mode.  It inserts into itself an Object, with two "buckets", one for <code>name</code>, and one for the <code>attendees</code>.  
+
+<code>name</code> is singular, so its bucket can only fit one element.  <code>attendees</code> is an array, so it can fit unbounded elements.
+
+When parsing the page, the parser encounters "My BBQ Invitees", and puts it in the <code>name</code> bucket.  It encounters "Joe", "Jeff, and "Suzy", and puts each of them in the <code>attendees</code> bucket.
+
+Next, it encounters "My Dinner Invitees".  We cannot insert this element into the already full <code>name</code> bucket, so a new event Object is created.  Then the parse continues, with the remaining elements put into the second event.
+
+Overflow of a singular key within a bucketed array triggers the creation of a new child Object.
