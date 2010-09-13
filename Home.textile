@@ -1,4 +1,4 @@
-Parsley is a simple language for extracting structured data from web pages.  Parsley consists of an powerful [[Selector Language]] wrapped with a [[JSON Structure]] that can represent page-wide formatting.
+Parsley is a simple language for extracting structured data from web pages.  Parsley consists of a powerful [[Selector Language]] wrapped with a [[JSON Structure]] that can represent page-wide formatting.
 
 Check out [[A Simple Tutorial]] to extract a CSV file of beers by brewery and rating in only a few lines of code.
 
