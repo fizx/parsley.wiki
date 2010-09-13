@@ -1,4 +1,4 @@
-There is a simple command line interface, and a "crawler provided via the skivvies project":http://github.com/fizx/skivvies
+There is a simple command line interface, and a "crawler provided via the csvget project":http://github.com/fizx/csvget
 
 h3. Simple command line:
 
