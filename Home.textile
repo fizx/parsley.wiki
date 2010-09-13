@@ -1,1 +1,17 @@
-Welcome to the dexter wiki!
+h2. Overview 
+
+Parsley is a simple language for data-extraction from XML-like documents (including HTML). Parsley is:
+
+# Blazing fast -- Typical HTML parses are sub-50ms.
+# Easy to write and understand -- Parsley uses your current knowledge of JSON, CSS, and XPath.
+# Powerful. Parsley can understand full CSS and XPath, including standard and user-defined functions.
+
+h2. Wiki Sections
+
+[[Tutorial]]
+
+[[ParsleyFunctions]]
+
+[[Examples]]
+
+[[Resources]]
