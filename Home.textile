@@ -10,8 +10,8 @@ h2. Wiki Sections
 
 [[Tutorial]]
 
-[[ParsleyFunctions]]
+[[Parsley Functions]]
 
-[[Examples]]
+[[Parsley Examples]]
 
 [[Resources]]
