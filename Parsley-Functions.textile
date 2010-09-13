@@ -4,8 +4,8 @@ Parselets support a combination of CSS, Xpath, and XSLT functions and selectors,
 
 Available functions:
 
-* "All Xpath functions":http://www.w3schools.com/Xpath/xpath_functions.asp and the leading @fn:@ is not required
-* "All of CSS3 selectors":http://www.w3.org/TR/css3-selectors/ except selectors that don't make sense without a mouse, such as @:hover@
+* "All Xpath functions":http://www.w3schools.com/Xpath/xpath_functions.asp, and the leading @fn:@ is not required
+* "All of CSS3 selectors":http://www.w3.org/TR/css3-selectors/, except selectors that don't make sense without a mouse, such as @:hover@
 * Parsley functions:
 ** @parsley:html-document(uri)@ which fetches an html page from the uri, and parses it.  For example: @parsley:html-document("http://google.com")//title@
 ** @parsley:nl@ which normalizes text containing @<p>@, @<br>@'s, etc. into plain text.  (Remember: 'nl' stands for 'new line'.)
