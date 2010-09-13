@@ -1,0 +1,21 @@
+The JSON structure of a Parsley script is mirrored in the output (except arrays may have more elements).  
+
+h2. Arrays:
+
+h3. Scoped arrays
+
+h3. Page-ordered arrays
+
+h2. Key structure:
+
+The keys of the JSON structure can take the following operators:
+
+h3. Parentheses - Scoping operator
+
+You can create keys like <code>paragraph(p)</code>.  This will restrict the selectors in the value section to operating within the scope of the selector "p".  That is, the parselet <code>{"para(p)": "a"}</code> is equivalent to <code>{"para": "p a"}</code>.  
+
+This becomes handy when dealing with arrays.  The following code implements "Get the first link in each paragraph": <code>{"links(p)": ["a"]}</code>.
+
+h3. Question mark - Optionality
+
+h3. Bang (!) - Required 
