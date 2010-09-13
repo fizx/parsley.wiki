@@ -1,0 +1,26 @@
+You can write custom functions in XSLT and C.
+
+For XSLT, they look like:
+
+<pre>
+<func:function name="user:excited">
+   <xsl:param name="input" />
+   <func:result select="concat($input, '!!!!!!!')" />
+</func:function>
+</pre>
+
+If you run:
+
+<pre>
+{
+  "title": "user:excited(h1)",
+}
+</pre>
+
+on the "Yelp page":http://www.yelp.com/biz/amnesia-san-francisco, you'll get:
+
+<pre>
+{
+  "title": "Amnesia!!!!!!!",
+}
+</pre>
