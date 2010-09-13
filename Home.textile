@@ -1,23 +1,30 @@
-Parsley is a simple language for extracting structured data from web pages.  Parsley consists of an powerful [[selector language]] wrapped with a [[JSON structure]] that can represent page-wide formatting.
+Parsley is a simple language for extracting structured data from web pages.  Parsley consists of an powerful [[Selector Language]] wrapped with a [[JSON Structure]] that can represent page-wide formatting.
 
-Check out [[a simple tutorial]] to extract a CSV file of beers by brewery and rating in only a few lines of code.
+Check out [[A Simple Tutorial]] to extract a CSV file of beers by brewery and rating in only a few lines of code.
 
-Parsley has a [[command-line interface]], [[Ruby bindings]], [[Python bindings]], and a [[C interface]], and can output to [[JSON]], [[CSV]], and [[XML]].
+Parsley has a [[Command-line Interface]], [[Ruby Bindings]], [[Python Bindings]], and a [[C Interface]], and can output to [[JSON]], [[CSV]], and [[XML]].
 
-Here's a sample parselet to get "Craigslist listings":http://sfbay.craigslist.org/muc/ grouped by date:
+The following parselet parses a Yelp "business listing":http://www.yelp.com/biz/amnesia-san-francisco (no endorsement implied).
 
-craig.let:
 <pre><code>{
-	"entry(p)":[{
-		"title": ".",
-                "link": "a @href",
-		"date": "preceding::h4"
-	}]
-}
-</code></pre>
+  "name": "h1",
+  "phone": "#bizPhone",
+  "address": "address",
+  "reviews(.nonfavoriteReview)": [
+    {
+      "date": ".ieSucks .smaller",
+      "user_name": ".reviewer_info a",
+      "comment": "with-newlines(.review_comment)"
+    }
+  ]
+}</code></pre>
 
 You can get JSON out by typing:
-<pre><code>sh$: parsley craig.let http://sfbay.craigslist.org/muc/</code></pre>
+<pre><code>sh$: parsley businesses.let http://www.yelp.com/biz/amnesia-san-francisco</code></pre>
 
-You can get a site-wide CSV dump through the [[skivvies crawler]] by typing
-<pre><code>sh$: skivvies craig.let http://sfbay.craigslist.org/muc/</code></pre>
+To get a site-wide crawl that will dump a businesses.csv, and a reviews.csv (with foreign key to businesses), run:
+<pre><code>sh$: skivvies businesses.let http://www.yelp.com/biz/amnesia-san-francisco</code></pre>
+
+It's that easy. 
+
+<small>Sites are for example purposes.  Please obey robots.txt.</small>
