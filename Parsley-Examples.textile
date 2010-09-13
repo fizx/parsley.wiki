@@ -1,4 +1,4 @@
-A simple script, or "dex", looks like this:
+A simple script, or "parselet", looks like this:
 
 <pre>
 {
@@ -12,7 +12,7 @@ A simple script, or "dex", looks like this:
 }
 </pre>
 
-This returns JSON or XML output with the same structure.  Applying this dex to http://www.yelp.com/biz/amnesia-san-francisco yields either:
+This returns JSON or XML output with the same structure.  Applying this parselet to http://www.yelp.com/biz/amnesia-san-francisco yields either:
 
 <pre>
 {
@@ -38,27 +38,27 @@ This returns JSON or XML output with the same structure.  Applying this dex to h
 or equivalently:
 
 <pre>
-<dexter:root>
+<parsley:root>
   <title>Amnesia</title>
   <links>
-    <dexter:group>
+    <parsley:group>
       <href>/</href>
       <text>Yelp</text>
-    </dexter:group>
-    <dexter:group>
+    </parsley:group>
+    <parsley:group>
       <href>/</href>
       <text>Welcome</text>
-    </dexter:group>
-    <dexter:group>
+    </parsley:group>
+    <parsley:group>
       <href>/signup?return_url=%2Fuser_details</href>
       <text> About Me</text>
-    </dexter:group>
+    </parsley:group>
     .....
   </links>
-</dexter:root>
+</parsley:root>
 </pre>
 
-This dex could also have been expressed as:
+This parselet could also have been expressed as:
 
 <pre>
 {
@@ -72,4 +72,4 @@ This dex could also have been expressed as:
 }
 </pre>
 
-The "a" in @links(a)@ is a "key selector" - an explicit grouping (with scope) for the array.  You can use any XPath 1.0 or CSS3 expression as a value or a key selector.  Dexter will try to be smart, and figure out which you are using.  You can use CSS selectors inside XPath functions - @substring-after(h1>a, ':')@ is a valid expression.
+The "a" in @links(a)@ is a "key selector" - an explicit grouping (with scope) for the array.  You can use any XPath 1.0 or CSS3 expression as a value or a key selector.  parsley will try to be smart, and figure out which you are using.  You can use CSS selectors inside XPath functions - @substring-after(h1>a, ':')@ is a valid expression.
