@@ -23,7 +23,7 @@ You can get JSON out by typing:
 <pre><code>sh$: parsley businesses.let http://www.yelp.com/biz/amnesia-san-francisco</code></pre>
 
 To get a site-wide crawl that will dump a businesses.csv, and a reviews.csv (with foreign key to businesses), run:
-<pre><code>sh$: skivvies businesses.let http://www.yelp.com/biz/amnesia-san-francisco</code></pre>
+<pre><code>sh$: csvget --parselet=businesses.let http://www.yelp.com/biz/amnesia-san-francisco</code></pre>
 
 It's that easy.  Get started with [[Installation Instructions]].
 
