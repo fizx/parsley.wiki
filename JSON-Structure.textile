@@ -167,7 +167,7 @@ It, of course returns:
 
 But why does this work?  
 
-First, the events key realizes that it's value is an array, and that it has no scope, and therefore goes into bucketed mode.  It inserts into itself an Object, with two "buckets", one for <code>name</code>, and one for the <code>attendees</code>.  
+First, the events key realizes that its value is an array, and that it has no scope, and therefore goes into bucketed mode.  It inserts into itself an Object, with two "buckets", one for <code>name</code>, and one for the <code>attendees</code>.  
 
 <code>name</code> is scalar, so its bucket can only fit one element.  <code>attendees</code> is an array, so it can fit unbounded elements.
 
