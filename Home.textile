@@ -1,32 +1,23 @@
-h2. Overview 
+Parsley is a simple language for extracting structured data from web pages.  Parsley consists of an powerful [[selector language]] wrapped with a [[JSON structure]] that can represent page-wide formatting.
 
-Parsley is a simple language for data-extraction from XML-like documents (including HTML). Parsley is:
+Check out [[a simple tutorial]] to extract a CSV file of beers by brewery and rating in only a few lines of code.
 
-# Blazing fast -- Typical HTML parses are sub-50ms.
-# Easy to write and understand -- Parsley uses your current knowledge of JSON, CSS, and XPath.
-# Powerful. Parsley can understand full CSS and XPath, including standard and user-defined functions.
+Parsley has a [[command-line interface]], [[Ruby bindings]], [[Python bindings]], and a [[C interface]], and can output to [[JSON]], [[CSV]], and [[XML]].
 
-Parselets are data extractors written in Parsley.  Here is an example parselet:
+Here's a sample parselet to get "Craigslist listings":http://sfbay.craigslist.org/muc/ grouped by date:
 
-<pre>
-{
- "title": "h1",
- "links(a)": [{
-    "text": ".",
-    "link": "@href"
-  }]
+craig.let:
+<pre><code>{
+	"entry(p)":[{
+		"title": ".",
+                "link": "a @href",
+		"date": "preceding::h4"
+	}]
 }
-</pre>
-See more examples in the [[Parsley Examples]] section.
+</code></pre>
 
-h2. Wiki Sections
+You can get JSON out by typing:
+<pre><code>sh$: parsley craig.let http://sfbay.craigslist.org/muc/</code></pre>
 
-[[Tutorial]]
-
-[[Parsley Functions]]
-
-[[Parsley Examples]]
-
-Language Bindings: [[Ruby]], [[Python]]
-
-[[Resources]]
+You can get a site-wide CSV dump through the [[skivvies crawler]] by typing
+<pre><code>sh$: skivvies craig.let http://sfbay.craigslist.org/muc/</code></pre>
