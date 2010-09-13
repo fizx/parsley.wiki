@@ -1,4 +1,4 @@
-h2. Parsley JSON structure guide.
+This page, and the [[Selector Language]] page define the semantics of the Parsley language.
 
 The JSON structure of a Parsley script is mirrored in the output (except arrays may have more elements).  
 
