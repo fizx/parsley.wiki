@@ -25,6 +25,6 @@ You can get JSON out by typing:
 To get a site-wide crawl that will dump a businesses.csv, and a reviews.csv (with foreign key to businesses), run:
 <pre><code>sh$: skivvies businesses.let http://www.yelp.com/biz/amnesia-san-francisco</code></pre>
 
-It's that easy. 
+It's that easy.  Get started with [[Installation Instructions]].
 
 <small>Sites are for example purposes.  Please obey robots.txt.</small>
