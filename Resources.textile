@@ -1,1 +1,3 @@
-We need a Parsley tutorial, or links to tutorials on blogs.
+h1. Parsley Resources
+
+Yea, we need these.
