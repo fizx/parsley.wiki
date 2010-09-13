@@ -9,7 +9,7 @@ Available functions:
 * Parsley functions:
 ** @parsley:html-document(uri)@ which fetches an html page from the uri, and parses it.  For example: @parsley:html-document("http://google.com")//title@
 ** @parsley:nl@ which normalizes text containing @<p>@, @<br>@'s, etc. into plain text.  (Remember: 'nl' stands for 'new line'.)
-* And from "XSLT":http://exslt.org/:
+* And from "EXSLT":http://exslt.org/:
 ** "date:add-duration":http://exslt.org/date/functions/add-duration
 ** "date:add":http://exslt.org/date/functions/add
 ** "date:date-time":http://exslt.org/date/functions/date-time
