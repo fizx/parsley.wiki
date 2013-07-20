@@ -10,10 +10,10 @@ The following parselet parses a Yelp "business listing":http://www.yelp.com/biz/
   "name": "h1",
   "phone": "#bizPhone",
   "address": "address",
-  "reviews(.nonfavoriteReview)": [
+  "reviews(.review)": [
     {
-      "date": ".ieSucks .smaller",
-      "user_name": ".reviewer_info a",
+      "date": ".date",
+      "user_name": ".user-name a",
       "comment": "with-newlines(.review_comment)"
     }
   ]
